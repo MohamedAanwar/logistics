@@ -1,0 +1,30 @@
+/* MUI's CssBaseline handles the reset; only app-wide globals belong here. */
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* Keep long tables/toolbars from ever pushing the page sideways. */
+body {
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(148 163 184 / 45%);
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(148 163 184 / 70%);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
