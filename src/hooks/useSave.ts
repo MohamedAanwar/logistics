@@ -47,7 +47,13 @@ function reducer<TResponse>(
 ): SaveState<TResponse> {
   switch (action.type) {
     case ACTION.API_REQUEST:
-      return { ...saveState, loadingRes: true, errorRes: null, dataRes: null, payloadRes: action.payload }
+      return {
+        ...saveState,
+        loadingRes: true,
+        errorRes: null,
+        dataRes: null,
+        payloadRes: action.payload,
+      }
     case ACTION.FETCH_DATA:
       return { ...saveState, dataRes: action.payload, loadingRes: false }
     case ACTION.ERROR:

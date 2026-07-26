@@ -26,15 +26,19 @@ function buildValidationSchema(options: LookupOptions) {
     driverId: Yup.string().required('Select a driver.'),
     vehicleId: Yup.string()
       .required('Select a vehicle.')
-      .test('refrigeration', 'This shipment type requires a refrigerated vehicle.', function (value) {
-        const shipmentType = options.shipmentTypes.find(
-          (type) => type.id === this.parent.shipmentTypeId,
-        )
-        if (!shipmentType?.requiresRefrigeration) return true
+      .test(
+        'refrigeration',
+        'This shipment type requires a refrigerated vehicle.',
+        function (value) {
+          const shipmentType = options.shipmentTypes.find(
+            (type) => type.id === this.parent.shipmentTypeId,
+          )
+          if (!shipmentType?.requiresRefrigeration) return true
 
-        const vehicle = options.vehicles.find((entry) => entry.id === value)
-        return !vehicle || vehicle.type === 'refrigerated'
-      }),
+          const vehicle = options.vehicles.find((entry) => entry.id === value)
+          return !vehicle || vehicle.type === 'refrigerated'
+        },
+      ),
     shipmentTypeId: Yup.string().required('Select a shipment type.'),
     origin: Yup.string().trim().required('Origin is required.'),
     destination: Yup.string()

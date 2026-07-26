@@ -53,7 +53,13 @@ function DataTable<T>({
   }
 
   if (!loading && rows.length === 0) {
-    return <>{emptyState ?? <EmptyState title="No results" description="Nothing matches the current filters." />}</>
+    return (
+      <>
+        {emptyState ?? (
+          <EmptyState title="No results" description="Nothing matches the current filters." />
+        )}
+      </>
+    )
   }
 
   return (
@@ -75,8 +81,7 @@ function DataTable<T>({
 
         <TableBody>
           {loading
-            ?
-              Array.from({ length: skeletonRows }, (_, index) => (
+            ? Array.from({ length: skeletonRows }, (_, index) => (
                 <TableRow key={`skeleton-${index}`}>
                   {columns.map((column) => (
                     <TableCell key={column.field} sx={{ display: columnDisplay(column) }}>
@@ -104,7 +109,9 @@ function DataTable<T>({
                       {column.renderCell ? (
                         column.renderCell(row)
                       ) : (
-                        <Box component="span">{String((row as Record<string, unknown>)[column.field] ?? '—')}</Box>
+                        <Box component="span">
+                          {String((row as Record<string, unknown>)[column.field] ?? '—')}
+                        </Box>
                       )}
                     </TableCell>
                   ))}

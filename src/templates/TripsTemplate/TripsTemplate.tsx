@@ -10,11 +10,7 @@ import TableToolbar from '@/components/molecules/TableToolbar/TableToolbar'
 import DataTable, { type Column } from '@/components/organisms/DataTable/DataTable'
 import type { CrudListController } from '@/types/crud'
 import type { Option } from '@/types/common'
-import {
-  TRIP_PRIORITIES,
-  TRIP_STATUSES,
-  type TripDetail,
-} from '@/types/models'
+import { TRIP_PRIORITIES, TRIP_STATUSES, type TripDetail } from '@/types/models'
 import { formatCurrency, formatDateTime } from '@/utils/format'
 import { toOptions } from '@/utils/options'
 

@@ -10,7 +10,12 @@ export interface PaginationProps {
   disabled?: boolean
 }
 
-const Pagination = ({ meta, onPageChange, onPageSizeChange, disabled = false }: PaginationProps) => {
+const Pagination = ({
+  meta,
+  onPageChange,
+  onPageSizeChange,
+  disabled = false,
+}: PaginationProps) => {
   if (!meta || meta.total === 0) return null
 
   const firstRow = (meta.page - 1) * meta.pageSize + 1

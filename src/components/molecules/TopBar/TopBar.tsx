@@ -80,7 +80,11 @@ const TopBar = ({ onMenuClick }: TopBarProps) => {
           </Typography>
         ) : (
           <>
-            <Typography variant="caption" color="text.secondary" sx={{ display: 'block', lineHeight: 1.2 }}>
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              sx={{ display: 'block', lineHeight: 1.2 }}
+            >
               Welcome,
             </Typography>
             <Typography variant="h2" noWrap>
@@ -117,7 +121,13 @@ const TopBar = ({ onMenuClick }: TopBarProps) => {
           aria-label="Account menu"
         >
           <Avatar
-            sx={{ width: 36, height: 36, bgcolor: user?.avatarColor, fontSize: 14, fontWeight: 600 }}
+            sx={{
+              width: 36,
+              height: 36,
+              bgcolor: user?.avatarColor,
+              fontSize: 14,
+              fontWeight: 600,
+            }}
           >
             {initials(user?.name ?? '')}
           </Avatar>

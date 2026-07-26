@@ -56,7 +56,8 @@ export const vehiclesHandlers = createCrudHandlers<Vehicle>({
   guardDelete: (vehicle) =>
     db.trips.some(
       (trip) =>
-        trip.vehicleId === vehicle.id && (trip.status === 'pending' || trip.status === 'in_transit'),
+        trip.vehicleId === vehicle.id &&
+        (trip.status === 'pending' || trip.status === 'in_transit'),
     )
       ? 'This vehicle is assigned to an active trip and cannot be deleted.'
       : null,

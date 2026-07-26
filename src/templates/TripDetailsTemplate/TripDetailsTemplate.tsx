@@ -126,17 +126,12 @@ const TripDetailsTemplate = ({
                   <DetailItem label="Client" value={trip.client?.name ?? '—'} />
                 </Grid>
                 <Grid size={{ xs: 12, sm: 6 }}>
-                  <DetailItem
-                    label="Shipment type"
-                    value={trip.shipmentType?.name ?? '—'}
-                  />
+                  <DetailItem label="Shipment type" value={trip.shipmentType?.name ?? '—'} />
                 </Grid>
                 <Grid size={{ xs: 12, sm: 6 }}>
                   <DetailItem
                     label="Driver"
-                    value={
-                      trip.driver ? `${trip.driver.name} · ${trip.driver.phone}` : '—'
-                    }
+                    value={trip.driver ? `${trip.driver.name} · ${trip.driver.phone}` : '—'}
                   />
                 </Grid>
                 <Grid size={{ xs: 12, sm: 6 }}>

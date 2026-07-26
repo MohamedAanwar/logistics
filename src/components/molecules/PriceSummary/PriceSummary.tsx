@@ -21,7 +21,11 @@ const Line = ({
     <Typography variant="body2" color={muted ? 'text.secondary' : 'text.primary'}>
       {label}
     </Typography>
-    <Typography variant="body2" sx={{ fontWeight: 600 }} color={muted ? 'text.secondary' : undefined}>
+    <Typography
+      variant="body2"
+      sx={{ fontWeight: 600 }}
+      color={muted ? 'text.secondary' : undefined}
+    >
       {value}
     </Typography>
   </Stack>

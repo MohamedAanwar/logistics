@@ -3,12 +3,7 @@ import * as Yup from 'yup'
 import FormSelect from '@/components/atoms/FormSelect/FormSelect'
 import FormTextField from '@/components/atoms/FormTextField/FormTextField'
 import FormDialog from '@/components/organisms/FormDialog/FormDialog'
-import {
-  VEHICLE_STATUSES,
-  VEHICLE_TYPES,
-  type Vehicle,
-  type VehicleInput,
-} from '@/types/models'
+import { VEHICLE_STATUSES, VEHICLE_TYPES, type Vehicle, type VehicleInput } from '@/types/models'
 import { toOptions } from '@/utils/options'
 
 const typeOptions = toOptions(VEHICLE_TYPES)

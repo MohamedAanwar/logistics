@@ -1,12 +1,5 @@
 import { faker } from '@faker-js/faker'
-import type {
-  Client,
-  Driver,
-  ShipmentType,
-  Trip,
-  TripStatus,
-  Vehicle,
-} from '@/types/models'
+import type { Client, Driver, ShipmentType, Trip, TripStatus, Vehicle } from '@/types/models'
 import { calculatePrice } from '../pricing'
 
 const ROUTE_CITIES = [

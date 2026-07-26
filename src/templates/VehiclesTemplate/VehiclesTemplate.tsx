@@ -10,12 +10,7 @@ import TableToolbar from '@/components/molecules/TableToolbar/TableToolbar'
 import DataTable, { type Column } from '@/components/organisms/DataTable/DataTable'
 import VehicleFormDialog from '@/components/organisms/VehicleFormDialog/VehicleFormDialog'
 import type { CrudController } from '@/types/crud'
-import {
-  VEHICLE_STATUSES,
-  VEHICLE_TYPES,
-  type Vehicle,
-  type VehicleInput,
-} from '@/types/models'
+import { VEHICLE_STATUSES, VEHICLE_TYPES, type Vehicle, type VehicleInput } from '@/types/models'
 import { formatNumber, humanise } from '@/utils/format'
 import { toOptions } from '@/utils/options'
 

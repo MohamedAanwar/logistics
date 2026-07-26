@@ -96,22 +96,10 @@ const ShipmentTypeFormDialog = ({
           />
         </Grid>
         <Grid size={{ xs: 12, sm: 4 }}>
-          <FormTextField
-            name="pricePerKm"
-            label="Per km"
-            type="number"
-            numeric
-            slotProps={money}
-          />
+          <FormTextField name="pricePerKm" label="Per km" type="number" numeric slotProps={money} />
         </Grid>
         <Grid size={{ xs: 12, sm: 4 }}>
-          <FormTextField
-            name="pricePerKg"
-            label="Per kg"
-            type="number"
-            numeric
-            slotProps={money}
-          />
+          <FormTextField name="pricePerKg" label="Per kg" type="number" numeric slotProps={money} />
         </Grid>
 
         <Grid size={{ xs: 12, sm: 6 }}>

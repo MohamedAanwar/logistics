@@ -12,10 +12,7 @@ const ServerErrors = ({ errors }: ServerErrorsProps) => {
     if (!errors || Object.keys(errors).length === 0) return
 
     setErrors(errors)
-    setTouched(
-      Object.fromEntries(Object.keys(errors).map((field) => [field, true])),
-      false,
-    )
+    setTouched(Object.fromEntries(Object.keys(errors).map((field) => [field, true])), false)
   }, [errors, setErrors, setTouched])
 
   return null
