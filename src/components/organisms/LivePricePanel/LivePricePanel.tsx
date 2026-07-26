@@ -1,6 +1,6 @@
 import { Chip, Stack } from '@mui/material'
 import { useFormikContext } from 'formik'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import PriceSummary from '@/components/molecules/PriceSummary/PriceSummary'
 import SectionCard from '@/components/molecules/SectionCard/SectionCard'
 import useDebounce from '@/hooks/useDebounce'
@@ -35,6 +35,9 @@ const LivePricePanel = () => {
 
   const debouncedKey = useDebounce(JSON.stringify(payload), 500)
 
+  const payloadRef = useRef(payload)
+  payloadRef.current = payload
+
   const { saveState, loading } = useSave<{ data: PriceBreakdown }, PricePreviewPayload | null>({
     url: tripPricePreviewURL,
     goSave,
@@ -45,8 +48,7 @@ const LivePricePanel = () => {
   })
 
   useEffect(() => {
-    if (payload) setGoSave(true)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (payloadRef.current) setGoSave(true)
   }, [debouncedKey])
 
   const price = payload ? (saveState.dataRes?.data?.data ?? null) : null

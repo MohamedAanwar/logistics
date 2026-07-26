@@ -20,12 +20,13 @@ const SearchField = ({
   const debouncedTerm = useDebounce(term, debounceMs)
 
   const settledTerm = useRef(value)
+  const onSearchRef = useRef(onSearch)
+  onSearchRef.current = onSearch
 
   useEffect(() => {
     if (debouncedTerm === settledTerm.current) return
     settledTerm.current = debouncedTerm
-    onSearch(debouncedTerm)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    onSearchRef.current(debouncedTerm)
   }, [debouncedTerm])
 
   useEffect(() => {
