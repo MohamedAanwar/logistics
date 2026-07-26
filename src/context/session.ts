@@ -4,8 +4,6 @@ import type { User } from '@/types/models'
 const TOKEN_KEY = 'logistics.token'
 const USER_KEY = 'logistics.user'
 
-// localStorage throws in some privacy modes rather than returning null,
-// so every access is guarded.
 function read(key: string): string | null {
   try {
     return window.localStorage.getItem(key)
@@ -40,8 +38,7 @@ export function saveSession(token: string, user: User): void {
   try {
     window.localStorage.setItem(TOKEN_KEY, token)
     window.localStorage.setItem(USER_KEY, JSON.stringify(user))
-  } catch {
-  }
+  } catch {}
   applyAuthHeader(token)
 }
 
@@ -49,8 +46,7 @@ export function clearSession(): void {
   try {
     window.localStorage.removeItem(TOKEN_KEY)
     window.localStorage.removeItem(USER_KEY)
-  } catch {
-  }
+  } catch {}
   applyAuthHeader(null)
 }
 

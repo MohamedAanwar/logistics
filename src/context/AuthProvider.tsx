@@ -1,24 +1,11 @@
-import React, { createContext, useCallback, useEffect, useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import axios from 'axios'
 import { logoutURL } from '../hooks/URL'
 import type { User } from '@/types/models'
+import { AuthContext, type AuthContextValue, type AuthResponse } from './AuthContext'
 import { clearSession, getStoredUser, getToken, saveSession } from './session'
-
-export interface AuthResponse {
-  token: string
-  user: User
-}
-
-export interface AuthContextValue {
-  user: User | null
-  loading: boolean
-  login: (authResponse: AuthResponse) => void
-  logout: (expired?: boolean) => void
-}
-
-const AuthContext = createContext<AuthContextValue | undefined>(undefined)
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [user, setUser] = useState<User | null>(null)
@@ -72,12 +59,4 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
-}
-
-export const useAuth = (): AuthContextValue => {
-  const context = React.useContext(AuthContext)
-  if (!context) {
-    throw new Error('useAuth must be used inside an <AuthProvider>')
-  }
-  return context
 }
