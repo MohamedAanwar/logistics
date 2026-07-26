@@ -1,6 +1,14 @@
 import { http } from 'msw'
 import { db } from '../db'
-import { API, errorResponse, latency, issueToken, ok, okWithMessage, validationError, withAuth } from '../utils'
+import {
+  API,
+  errorResponse,
+  issueToken,
+  latency,
+  okWithMessage,
+  validationError,
+  withAuth,
+} from '../utils'
 
 interface LoginBody {
   email?: string
@@ -20,8 +28,6 @@ export const authHandlers = [
 
     const user = db.users.find((entry) => entry.email.toLowerCase() === email.trim().toLowerCase())
 
-    // Deliberately identical message for unknown email and wrong password, so
-    // the response cannot be used to enumerate accounts.
     if (!user || user.password !== password) {
       return errorResponse(401, 'Invalid email or password.')
     }
@@ -33,14 +39,6 @@ export const authHandlers = [
       `Welcome back, ${user.name.split(' ')[0]}.`,
     )
   }),
-
-  http.get(
-    `${API}/auth/me`,
-    withAuth((_info, user) => {
-      const { password: _password, ...safeUser } = user
-      return ok(safeUser)
-    }),
-  ),
 
   http.post(
     `${API}/auth/logout`,

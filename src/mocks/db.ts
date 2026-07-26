@@ -73,16 +73,10 @@ export function persist(): void {
       STORAGE_KEY,
       JSON.stringify({ version: SCHEMA_VERSION, data: persistable }),
     )
-  } catch {
-  }
+  } catch {}
 }
 
 export const db: Database = loadPersisted() ?? buildSeed()
-
-export function resetDb(): void {
-  Object.assign(db, buildSeed())
-  persist()
-}
 
 export function nextId(prefix: string, existing: { id: string }[]): string {
   const highest = existing.reduce((max, record) => {

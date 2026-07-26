@@ -1,16 +1,9 @@
-import type { ListParams } from './common'
-
 export interface User {
   id: string
   name: string
   email: string
   role: 'admin' | 'dispatcher'
   avatarColor: string
-}
-
-export interface LoginPayload {
-  email: string
-  password: string
 }
 
 export interface LoginResponse {
@@ -35,11 +28,6 @@ export interface Client {
 
 export type ClientInput = Omit<Client, 'id' | 'createdAt'>
 
-export interface ClientFilters extends ListParams {
-  status?: ClientStatus | ''
-  city?: string
-}
-
 export const VEHICLE_TYPES = ['truck', 'van', 'trailer', 'refrigerated'] as const
 export type VehicleType = (typeof VEHICLE_TYPES)[number]
 
@@ -61,11 +49,6 @@ export interface Vehicle {
 
 export type VehicleInput = Omit<Vehicle, 'id' | 'createdAt'>
 
-export interface VehicleFilters extends ListParams {
-  status?: VehicleStatus | ''
-  type?: VehicleType | ''
-}
-
 export const DRIVER_STATUSES = ['available', 'on_trip', 'off_duty'] as const
 export type DriverStatus = (typeof DRIVER_STATUSES)[number]
 
@@ -83,10 +66,6 @@ export interface Driver {
 
 export type DriverInput = Omit<Driver, 'id' | 'createdAt'>
 
-export interface DriverFilters extends ListParams {
-  status?: DriverStatus | ''
-}
-
 export interface ShipmentType {
   id: string
   name: string
@@ -100,10 +79,6 @@ export interface ShipmentType {
 }
 
 export type ShipmentTypeInput = Omit<ShipmentType, 'id' | 'createdAt'>
-
-export interface ShipmentTypeFilters extends ListParams {
-  active?: 'true' | 'false' | ''
-}
 
 export const TRIP_STATUSES = ['pending', 'in_transit', 'delivered', 'cancelled'] as const
 export type TripStatus = (typeof TRIP_STATUSES)[number]
@@ -149,19 +124,10 @@ export interface TripDetail extends Trip {
   shipmentType: ShipmentType | null
 }
 
-export type TripInput = Omit<Trip, 'id' | 'reference' | 'price' | 'createdAt'>
-
 export type PricePreviewPayload = Pick<
   Trip,
   'shipmentTypeId' | 'distanceKm' | 'weightKg' | 'priority'
 >
-
-export interface TripFilters extends ListParams {
-  status?: TripStatus | ''
-  clientId?: string
-  dateFrom?: string
-  dateTo?: string
-}
 
 export interface DashboardSummary {
   totals: {

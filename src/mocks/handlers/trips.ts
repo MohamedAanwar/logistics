@@ -114,8 +114,6 @@ const crudHandlers = createCrudHandlers<Trip>({
       distanceKm,
       weightKg,
       reference: existing?.reference ?? nextReference(),
-      // Price is always recalculated server-side; any price in the payload is
-      // ignored, so a tampered client cannot set its own total.
       price: calculatePrice(shipmentType, distanceKm, weightKg, priority),
     }
   },

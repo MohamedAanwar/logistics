@@ -7,7 +7,6 @@ export const BaseURL = `${BASE_DOMAIN}${import.meta.env.VITE_API_BASE_PATH ?? '/
 
 export const loginURL = `${BaseURL}/auth/login`
 export const logoutURL = `${BaseURL}/auth/logout`
-export const meURL = `${BaseURL}/auth/me`
 
 export const dashboardSummaryURL = `${BaseURL}/dashboard/summary`
 

@@ -9,7 +9,6 @@ export interface CrudFilters {
   [key: string]: string | number
 }
 
-/** List, filtering and delete state — all a page needs when its form lives on its own route. */
 export interface CrudListController<T> {
   rows: T[]
   meta: PageMeta | null
@@ -32,7 +31,6 @@ export interface CrudListController<T> {
   deleteLoading: boolean
 }
 
-/** Adds the inline create/edit dialog state on top of {@link CrudListController}. */
 export interface CrudController<T, TPayload> extends CrudListController<T> {
   editing: T | null
   isFormOpen: boolean
