@@ -27,42 +27,52 @@ export interface ColorTokens {
   chart: string[]
 }
 
+export const BRAND = {
+  blue: '#0056db',
+  blueDark: '#0043ab',
+  blueLight: '#4c8dff',
+  orange: '#f4581e',
+  orangeDark: '#d0450f',
+  orangeLight: '#ff7a45',
+  ink: '#282828',
+} as const
+
 const LIGHT: ColorTokens = {
-  navy: '#1b2559',
-  navyHover: '#141c47',
-  accent: '#5b6fd6',
-  text: { primary: '#1b2559', secondary: '#8f9bba', disabled: '#b0b9d1' },
-  background: { default: '#f7f8fc', paper: '#ffffff', subtle: '#f8f9fc' },
-  border: '#edf0f7',
+  navy: BRAND.blue,
+  navyHover: BRAND.blueDark,
+  accent: BRAND.orange,
+  text: { primary: '#1c2333', secondary: '#6b7891', disabled: '#a5aec2' },
+  background: { default: '#f5f7fc', paper: '#ffffff', subtle: '#f6f8fd' },
+  border: '#e6ebf5',
   accents: {
-    blue: { soft: '#eef1fe', main: '#5b6fd6' },
-    indigo: { soft: '#f1eefe', main: '#7d5bd6' },
-    pink: { soft: '#fdeef7', main: '#d65b9f' },
+    blue: { soft: '#e6eefc', main: BRAND.blue },
+    indigo: { soft: '#ecebfd', main: '#5b5bd6' },
+    pink: { soft: '#feeee8', main: BRAND.orange },
     red: { soft: '#feefef', main: '#e5484d' },
     green: { soft: '#e9faf4', main: '#1fa97c' },
-    yellow: { soft: '#fef8e7', main: '#c99a0b' },
+    yellow: { soft: '#fef6e7', main: '#b8770a' },
     teal: { soft: '#e6faf6', main: '#12b3a0' },
   },
-  chart: ['#c9d2fa', '#a9b6f5', '#7d90e8', '#5b6fd6', '#3244a8', '#1b2559'],
+  chart: [BRAND.blue, BRAND.orange, '#4c8dff', '#ffa26b', '#0043ab', '#9dc2ff'],
 }
 
 const DARK: ColorTokens = {
-  navy: '#5b6fd6',
-  navyHover: '#6d7ee0',
-  accent: '#8ea0f0',
-  text: { primary: '#e8ecf8', secondary: '#8f9bba', disabled: '#5d6786' },
-  background: { default: '#0b1020', paper: '#141b33', subtle: '#1a2240' },
-  border: '#232c4d',
+  navy: BRAND.blueLight,
+  navyHover: '#6b9fff',
+  accent: BRAND.orangeLight,
+  text: { primary: '#e7ecf6', secondary: '#93a0b8', disabled: '#5d6884' },
+  background: { default: '#0a1120', paper: '#111b2e', subtle: '#16223a' },
+  border: '#23304b',
   accents: {
-    blue: { soft: '#1e2748', main: '#8ea0f0' },
-    indigo: { soft: '#272348', main: '#a98ef0' },
-    pink: { soft: '#3a2338', main: '#f08ec4' },
+    blue: { soft: '#152947', main: BRAND.blueLight },
+    indigo: { soft: '#1f2148', main: '#8e8ef0' },
+    pink: { soft: '#3a2318', main: BRAND.orangeLight },
     red: { soft: '#3a2328', main: '#f4767a' },
     green: { soft: '#16332a', main: '#3ed3a3' },
     yellow: { soft: '#332c16', main: '#e8bb3a' },
     teal: { soft: '#153231', main: '#3ad3c4' },
   },
-  chart: ['#2b3562', '#3f4d8f', '#5b6fd6', '#8ea0f0', '#b3c0f7', '#d7defb'],
+  chart: [BRAND.blueLight, BRAND.orangeLight, '#9dc2ff', '#ffb492', '#2a6ee0', '#d7e4fb'],
 }
 
 export const tokens = (mode: ColorMode): ColorTokens => (mode === 'dark' ? DARK : LIGHT)
@@ -132,7 +142,6 @@ export const themeSettings = (mode: ColorMode): ThemeOptions => {
         defaultProps: { disableElevation: true },
         styleOverrides: {
           root: { borderRadius: 10, paddingInline: 18, paddingBlock: 9 },
-          // v9 folds the old `containedPrimary` slot into a variant selector.
           contained: ({ theme }) => ({
             '&.MuiButton-colorPrimary': {
               backgroundColor: colors.navy,

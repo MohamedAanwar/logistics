@@ -17,6 +17,7 @@ import { Form, Formik } from 'formik'
 import { useState } from 'react'
 import * as Yup from 'yup'
 import Logo from '@/components/atoms/Logo/Logo'
+import { BRAND } from '@/theme'
 import FormTextField from '@/components/atoms/FormTextField/FormTextField'
 
 const validationSchema = Yup.object({
@@ -46,7 +47,6 @@ const LoginTemplate = ({ onSubmit, loading, demoCredentials }: LoginTemplateProp
 
   return (
     <Grid container sx={{ minHeight: '100dvh' }}>
-      {}
       <Grid
         size={{ xs: 12, md: 6 }}
         sx={{
@@ -55,15 +55,26 @@ const LoginTemplate = ({ onSubmit, loading, demoCredentials }: LoginTemplateProp
           justifyContent: 'space-between',
           p: 6,
           color: '#fff',
-          background: (theme) =>
-            `linear-gradient(150deg, ${theme.palette.secondary.main} 0%, ${theme.palette.primary.main} 55%, #0d142f 100%)`,
+          background: `linear-gradient(150deg, ${BRAND.blueLight} 0%, ${BRAND.blue} 45%, ${BRAND.blueDark} 100%)`,
+          position: 'relative',
+          overflow: 'hidden',
+          '&::after': {
+            content: '""',
+            position: 'absolute',
+            width: 520,
+            height: 520,
+            right: -160,
+            bottom: -180,
+            borderRadius: '50%',
+            background: `radial-gradient(circle, ${BRAND.orange}55 0%, transparent 70%)`,
+          },
         }}
       >
-        <Box sx={{ '& h2': { color: '#fff' } }}>
-          <Logo />
+        <Box sx={{ position: 'relative', zIndex: 1 }}>
+          <Logo inverse height={42} />
         </Box>
 
-        <Box sx={{ maxWidth: 460 }}>
+        <Box sx={{ maxWidth: 460, position: 'relative', zIndex: 1 }}>
           <Typography variant="h1" sx={{ fontSize: '2.25rem', mb: 2, color: '#fff' }}>
             Every shipment, under control.
           </Typography>
@@ -83,8 +94,8 @@ const LoginTemplate = ({ onSubmit, loading, demoCredentials }: LoginTemplateProp
           </Stack>
         </Box>
 
-        <Typography variant="caption" sx={{ opacity: 0.5 }}>
-          © {new Date().getFullYear()} LogiFlow Logistics
+        <Typography variant="caption" sx={{ opacity: 0.6, position: 'relative', zIndex: 1 }}>
+          © {new Date().getFullYear()} Salford Logistic
         </Typography>
       </Grid>
 
