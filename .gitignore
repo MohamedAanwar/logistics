@@ -32,5 +32,8 @@ dist-ssr
 # Test output
 coverage
 
+# Firebase
+.firebase
+
 # Local scratch
 .reference
